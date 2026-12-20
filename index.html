@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Everyday Life Story Cards</title>
+<meta name="claude:search" content="A classroom speaking game with twenty everyday-life situation cards for English learners. Students draw one of ten face-down cards, look at the picture and make up a story in two minutes, with a preparation timer and guiding questions. Similar to picture-story speaking tasks (Speaking Part 2) and storytelling card games.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f1ff;--fg:#1d1b2e;--card:#fff;--muted:#6b6785;--accent:#6c4cf1;--accent2:#ff7a59;--line:#ded8f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131f;--fg:#f1eefc;--card:#221f32;--muted:#a49fc2;--accent:#9a82ff;--accent2:#ff8f70;--line:#39345a}}
+:root[data-theme="dark"]{--bg:#15131f;--fg:#f1eefc;--card:#221f32;--muted:#a49fc2;--accent:#9a82ff;--accent2:#ff8f70;--line:#39345a}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 40px}
+h1{margin:0;font-size:clamp(1.5rem,5vw,2.2rem);text-align:center}
+.sub{text-align:center;color:var(--muted);margin:6px 0 16px}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font-weight:600;background:var(--accent);color:#fff}
+button.alt{background:var(--card);color:var(--fg);border:2px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin-bottom:18px;min-height:150px}
+.empty{text-align:center;color:var(--muted);padding:34px 8px}
+.empty b{display:block;font-size:2.4rem}
+.face{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;animation:pop .5s ease}
+@keyframes pop{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:680px){.face{grid-template-columns:1fr}}
+.pic{border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.pic svg{display:block;width:100%;height:auto}
+.tag{display:inline-block;background:var(--accent2);color:#fff;border-radius:99px;padding:2px 12px;font-weight:700;font-size:.85rem}
+h2{margin:8px 0 6px;font-size:1.4rem}
+ul{margin:6px 0 10px;padding-left:20px}
+.ideas{font-size:.92rem;color:var(--muted)}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.words span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-size:.9rem}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:10px}
+.clock{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;min-width:90px}
+.phase{font-weight:700;color:var(--accent)}
+.phase.go{color:var(--accent2)}
+.deck{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:560px){.deck{grid-template-columns:repeat(3,1fr)}}
+.back{aspect-ratio:3/4;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:2rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-direction:column;border:3px solid #fff3;transition:transform .2s}
+.back:hover{transform:translateY(-4px) rotate(-2deg)}
+.back small{font-size:.7rem;font-weight:600;opacity:.85}
+.back.used{opacity:.3;background:var(--muted);transform:none}
+.count{text-align:center;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🎴 Everyday Story Cards</h1>
+<p class="sub">Everyday Life · Pick a card, look at the picture and make up a story!</p>
+<div class="bar">
+<button id="rnd">🎲 Draw a random card</button>
+<button class="alt" id="rst">↺ Reset deck</button>
+</div>
+<div class="stage" id="stage"><div class="empty"><b>🃏</b>Click a card below or press “Draw a random card”.</div></div>
+<div class="deck" id="deck"></div>
+<p class="count" id="count"></p>
+</div>
+<script>
+var C=[
+{t:"Morning Rush",i:["You overslept and had to skip breakfast.","Everything was normal until you lost your keys.","You helped a younger sibling get ready."],bg:["#f59e0b","#fde68a"],e:[["🏠",70,125,76],["⏰",150,55,46],["🥪",230,130,50],["🏃",220,175,56]],q:["What time do you usually get up?","What goes wrong on a busy morning?","How do you feel when you are late?"],w:["routine","hurry","breakfast","on time"]},
+{t:"Cooking for the Family",i:["You cooked for the first time and made a mess.","You made a traditional dish with your grandma.","You forgot an ingredient and had to improvise."],bg:["#92400e","#fbbf24"],e:[["🍲",150,125,80],["🧑‍🍳",70,140,64],["🥕",230,150,40],["🧅",230,185,34]],q:["What did you cook and who for?","Who helped you?","Did it turn out well?"],w:["recipe","ingredients","taste","burn"]},
+{t:"At the Supermarket",i:["You forgot your wallet at the checkout.","You found a great discount and bought too much.","You met a friend while queuing."],bg:["#0e7490","#a5f3fc"],e:[["🛒",90,135,72],["🥦",200,110,50],["🥛",245,150,44],["💳",150,60,40]],q:["What did you need to buy?","What problem did you have?","How did you solve it?"],w:["shopping list","queue","discount","receipt"]},
+{t:"A Rainy Day",i:["Your picnic was cancelled so you played games at home.","You got caught in the rain without an umbrella.","You waited in a café and met someone interesting."],bg:["#1e3a8a","#93c5fd"],e:[["🌧️",70,55,56],["☂️",200,120,70],["🛵",100,160,56],["😅",245,60,38]],q:["What were you planning to do?","How did the rain change your plans?","What did you do instead?"],w:["pour","soaked","cancel","indoors"]},
+{t:"Lost in a New Place",i:["Your phone died and you had to ask strangers.","You took the wrong bus and found a lovely place.","You arrived late for an important appointment."],bg:["#166534","#bbf7d0"],e:[["🗺️",90,115,70],["🧭",200,130,56],["🤔",150,60,44],["🏙️",245,170,46]],q:["Where were you and why?","How did you find your way?","What did you learn?"],w:["direction","get lost","landmark","ask for help"]},
+{t:"Feeling Sick",i:["You caught a cold just before an exam.","You went to the doctor with a parent.","A friend brought you soup and homework."],bg:["#7f1d1d","#fecaca"],e:[["🤒",90,115,70],["🏥",210,115,70],["💊",150,175,44],["🌡️",245,60,40]],q:["What symptoms did you have?","Who took care of you?","How long did it take to recover?"],w:["symptom","fever","recover","prescription"]},
+{t:"A Broken Phone",i:["You dropped it while taking a selfie.","It stopped working the night before a big trip.","You had to live a whole day without it."],bg:["#334155","#cbd5e1"],e:[["📱",150,110,84],["💥",90,70,44],["😱",230,70,46],["🔧",230,170,44]],q:["How did the phone break?","What did you do about it?","What did you learn?"],w:["screen","repair","warranty","backup"]},
+{t:"Meeting an Old Friend",i:["You met by chance on the bus after five years.","You arranged to meet in a café after a long time.","You realised you had both changed a lot."],bg:["#be185d","#fbcfe8"],e:[["👋",70,120,64],["🧑‍🤝‍🧑",150,150,70],["☕",230,130,52],["😄",230,60,40]],q:["Who did you meet and where?","What did you talk about?","Will you stay in touch?"],w:["catch up","memories","change","keep in touch"]},
+{t:"Tet Family Reunion",i:["The whole family cooked together for days.","You travelled home and the journey was exhausting.","A relative you rarely see told funny stories."],bg:["#991b1b","#fbbf24"],e:[["🧧",70,125,60],["🌸",160,110,70],["👨‍👩‍👧‍👦",150,175,56],["🏮",240,70,50]],q:["Who came to your house at Tet?","What traditions did you follow?","What is your favourite memory?"],w:["reunion","tradition","lucky money","gather"]},
+{t:"Eating Out",i:["The waiter brought the wrong dish.","You tried a new food for the first time.","You waited so long that you nearly left."],bg:["#9a3412","#fdba74"],e:[["🍜",90,125,70],["🧑‍🍳",200,110,56],["🧾",245,170,40],["😋",150,60,44]],q:["Where did you eat and with whom?","What did you order?","Was the service good?"],w:["menu","order","service","bill"]},
+{t:"Exam Week",i:["You studied all night and nearly fell asleep in the exam.","You studied in a group and helped each other.","You were nervous, but the exam was easier than expected."],bg:["#312e81","#a5b4fc"],e:[["📚",80,130,66],["😰",150,65,48],["☕",230,150,46],["🌙",245,60,38]],q:["Which exams did you have?","How did you prepare?","How did you feel afterwards?"],w:["revise","stressed","deadline","result"]},
+{t:"Playing Sport",i:["Your team lost but you had fun.","Someone got a small injury and the game stopped.","You scored a goal in the last minute."],bg:["#166534","#86efac"],e:[["⚽",90,130,64],["🏃",190,120,64],["🏆",245,70,46],["🥤",245,175,36]],q:["What sport did you play and with whom?","What happened during the game?","Who won?"],w:["team","score","match","injured"]},
+{t:"A Delayed Bus",i:["Your bus never came and you had to find another way.","You met someone friendly at the stop.","You missed an important meeting."],bg:["#0369a1","#bae6fd"],e:[["🚌",100,125,76],["🕐",200,60,46],["😒",230,140,44],["🧳",230,180,42]],q:["Where were you going?","How long did you wait?","What did you do while waiting?"],w:["delay","timetable","platform","announce"]},
+{t:"A Helpful Neighbour",i:["Your neighbour looked after your pet.","You helped an elderly neighbour carry shopping.","You had a problem with noise, then became friends."],bg:["#0f766e","#99f6e4"],e:[["🏠",90,125,70],["🏠",220,125,70],["🤝",150,70,48],["🍎",150,175,42]],q:["How did your neighbour help you?","What did you do to say thank you?","What are neighbours like where you live?"],w:["neighbourhood","favour","grateful","generous"]},
+{t:"Online Shopping Gone Wrong",i:["The item looked different from the photo.","The parcel arrived damaged.","It never arrived and you contacted the shop."],bg:["#7c3aed","#ddd6fe"],e:[["📦",100,125,76],["💻",210,110,60],["😡",245,170,42],["↩️",60,60,36]],q:["What did you order?","What was wrong when it arrived?","What did you do?"],w:["order","deliver","refund","complain"]},
+{t:"A Night at the Cinema",i:["The film was boring and you nearly fell asleep.","The ending was a big surprise.","You couldn’t find seats together."],bg:["#1c1917","#7c3aed"],e:[["🎬",90,120,70],["🍿",190,140,60],["🎟️",245,80,44],["😮",160,60,40]],q:["What film did you see and with whom?","What did you think of it?","Would you recommend it?"],w:["plot","scene","review","entertaining"]},
+{t:"My Pet",i:["Your pet did something funny and unexpected.","You adopted a stray animal.","Your pet got lost and you searched for it."],bg:["#92400e","#fde68a"],e:[["🐶",90,130,70],["🐱",200,135,62],["🦴",245,175,38],["❤️",150,60,40]],q:["What pet do you have or want?","What does it do every day?","What is the hardest part of having a pet?"],w:["feed","adopt","loyal","take care of"]},
+{t:"A Power Cut",i:["It happened on a hot summer evening.","You told stories with your family by candlelight.","You couldn’t finish your homework."],bg:["#0f172a","#475569"],e:[["🕯️",90,125,60],["🏠",190,125,76],["🔌",245,70,44],["😮",150,175,40]],q:["When did the power go out?","What did you do without electricity?","How did you feel?"],w:["blackout","candle","fridge","charge"]},
+{t:"Learning Something New",i:["You learned from online videos.","A friend taught you and you laughed at your mistakes.","You gave up, then decided to try again."],bg:["#4c1d95","#f9a8d4"],e:[["🎸",90,125,70],["🎵",190,70,50],["📺",245,140,52],["🙂",150,175,44]],q:["What did you start learning?","Who or what helped you?","What difficulties did you face?"],w:["practise","improve","skill","patient"]},
+{t:"My First Part-time Job",i:["It was your first day and everything went wrong.","You made a mistake but your manager was kind.","You saved your wages for something special."],bg:["#1e40af","#fde68a"],e:[["💼",90,125,66],["☕",190,125,60],["💰",245,150,48],["😅",150,60,42]],q:["What was the job and how did you find it?","What did you have to do?","What did you learn from it?"],w:["apply","experience","colleague","earn"]}
+];
+var drawn={},cur=null,tm=null,left=0,phase="";
+var $=function(i){return document.getElementById(i)};
+function svg(c){var s='<svg viewBox="0 0 300 200" role="img" aria-label="'+c.t+'"><defs><linearGradient id="g'+c.t.length+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.bg[0]+'"/><stop offset="1" stop-color="'+c.bg[1]+'"/></linearGradient></defs><rect width="300" height="200" fill="url(#g'+c.t.length+')"/><ellipse cx="150" cy="205" rx="200" ry="30" fill="#0003"/>';
+c.e.forEach(function(x){s+='<text x="'+x[1]+'" y="'+x[2]+'" font-size="'+x[3]+'" text-anchor="middle" dominant-baseline="middle">'+x[0]+'</text>'});
+return s+'</svg>'}
+function deck(){var d=$("deck");d.innerHTML="";C.forEach(function(c,i){var b=document.createElement("button");b.className="back"+(drawn[i]?" used":"");b.disabled=!!drawn[i];b.innerHTML="<span>"+(i+1)+"</span><small>"+(drawn[i]?"drawn":"story")+"</small>";b.onclick=function(){show(i)};d.appendChild(b)});
+var n=Object.keys(drawn).length;$("count").textContent=n+" / "+C.length+" cards drawn";$("rnd").disabled=n>=C.length}
+function fmt(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function show(i){stop();drawn[i]=1;cur=i;var c=C[i];
+$("stage").innerHTML='<div class="face"><div class="pic">'+svg(c)+'</div><div><span class="tag">Card '+(i+1)+'</span><h2>'+c.t+'</h2><b>Tell the story:</b><ul>'+c.q.map(function(q){return"<li>"+q+"</li>"}).join("")+'</ul><div class="words">'+c.w.map(function(w){return"<span>"+w+"</span>"}).join("")+'</div><b>Suggested ideas (pick one or create your own):</b><ol type="A" class="ideas">'+c.i.map(function(q){return"<li>"+q+"</li>"}).join("")+'</ol><div class="timer"><span class="clock" id="clk">0:15</span><span class="phase" id="ph">Preparation</span><button id="go">▶ Start</button><button class="alt" id="nx">Skip ⏭</button></div></div></div>';
+phase="prep";left=15;$("go").onclick=toggle;$("nx").onclick=nextPhase;deck();
+$("stage").scrollIntoView({behavior:"smooth",block:"start"})}
+function draw(){var f=[];C.forEach(function(c,i){if(!drawn[i])f.push(i)});if(f.length)show(f[Math.floor(Math.random()*f.length)])}
+function stop(){if(tm){clearInterval(tm);tm=null}}
+function paint(){var k=$("clk");if(!k)return;k.textContent=fmt(left);var p=$("ph");p.textContent=phase=="prep"?"Preparation (15 s)":phase=="talk"?"Speaking (1 min 30 s)":"Time’s up!";p.className="phase"+(phase=="talk"?" go":"")}
+function toggle(){if(tm){stop();$("go").textContent="▶ Resume";return}
+if(phase=="done"){phase="prep";left=15}
+$("go").textContent="⏸ Pause";tm=setInterval(function(){left--;if(left<=0){nextPhase(true)}paint()},1000);paint()}
+function nextPhase(auto){stop();if(phase=="prep"){phase="talk";left=90}else if(phase=="talk"){phase="done";left=0}else{phase="prep";left=15}
+var g=$("go");if(g)g.textContent=phase=="done"?"↺ Again":"▶ Start";paint();if(auto===true&&phase=="talk"){g.click()}}
+$("rnd").onclick=draw;
+$("rst").onclick=function(){stop();drawn={};cur=null;$("stage").innerHTML='<div class="empty"><b>🃏</b>Click a card below or press “Draw a random card”.</div>';deck()};
+deck();
+</script>
+</body>
+</html>
